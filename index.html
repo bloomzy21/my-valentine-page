@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(pink, lightpink);
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 40px;
+}
+
+img {
+    width: 200px;
+    max-width: 80%;
+    border-radius: 20px;
+    animation: float 2s infinite alternate;
+    /* Soft shadow for the image */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+h1 {
+    color: red;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px white; }
+    to { text-shadow: 0 0 15px red; }
+}
+
+button {
+    font-size: 18px;
+    padding: 12px 22px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#yes:hover {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* YES button */
+#yes {
+    background: #1fae4a;
+    color: white;
+}
+
+/* NO button */
+#no {
+    background: red;
+    color: white;
+    position: absolute;
+}
+
+/* Hover effects */
+#yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0px 0px 15px rgba(0,255,0,0.6);
+
+}
+
+#no:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 15px rgba(255,0,0,0.6);
+}
+
+/* Falling hearts container */
+#hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+}
+
+/* Confetti container */
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+}
+
+/* Heart animation */
+.heart {
+    position: absolute;
+    font-size: 25px;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-50px); }
+    to { transform: translateY(100vh); }
+}
+
+/* White box card */
+.card {
+    background: rgba(246, 186, 223, 0.667);
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+
+    /* Softer, nicer shadow */
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.08);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="card">
+    <!-- 👉 REPLACE THIS WITH YOUR OWN PHOTO -->
+   <img id="mainPhoto" src="1.jpg" alt="Your Photo">
+
+    <h1>Will you be my Valentine? 💕</h1>
+
+    <button id="yes" onclick="sayYes()">YES</button>
+    <button id="no" onmouseover="runAway()">NO</button>
+
+    <h2 id="message"></h2>
+    <p id="submessage" style="display:none; font-size:16px; color:#555;"></p>
+    </div>
+</div>
+
+<div id="hearts"></div>
+<div id="confetti"></div>
+
+<script>
+function sayYes() {
+    // Change the picture
+    document.getElementById("mainPhoto").src = "2.jpg";
+
+    // Remove the question text
+    document.querySelector("h1").style.display = "none";
+
+    // Remove buttons
+    document.getElementById("yes").style.display = "none";
+    document.getElementById("no").style.display = "none";
+
+    // Change message
+    document.getElementById("message").innerHTML = 
+    "I knew you'd say YES! 🥰";
+
+    document.getElementById("submessage").innerHTML =
+        "And yet they say I got no rizz 😉🫰";
+
+        document.getElementById("submessage").style.display = "block";
+
+    // Show effects
+    document.getElementById("hearts").style.display = "block";
+    document.getElementById("confetti").style.display = "block";
+
+    playMusic();
+    startHearts();
+    startConfetti();
+}
+function playMusic() {
+    document.getElementById("bgMusic").play();
+}
+
+function runAway() {
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 120);
+
+    let noBtn = document.getElementById("no");
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* Create falling hearts */
+function startHearts() {
+    const heartBox = document.getElementById("hearts");
+
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        heartBox.appendChild(heart);
+    }
+}
+
+/* Simple confetti effect */
+function startConfetti() {
+    const conf = document.getElementById("confetti");
+
+    for (let i = 0; i < 50; i++) {
+        let piece = document.createElement("div");
+        piece.style.position = "absolute";
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.top = Math.random() * 100 + "%";
+        piece.style.fontSize = "20px";
+        conf.appendChild(piece);
+    }
+}
+</script>
+<footer style="
+position: fixed;
+bottom: 0;
+width: 100%;
+text-align: center;
+padding: 12px;
+background: linear-gradient(to right, pink, lightpink, pink);
+font-size: 14px;
+color: #800000;
+font-weight: bold;
+letter-spacing: 1px;
+">
+
+✨ JM_YOUR_FUTURE — All Rights Reserved © 2026 ✨
+
+</footer>
+</body>
+</html>
